@@ -179,7 +179,10 @@ class ReportUiLanguageTests(unittest.TestCase):
                 self.assertIn("レポートを表示できません", rendered["views"]["error"])
                 self.assertIn("推奨事項", rendered["views"]["detail"])
                 self.assertIn("エビデンスと説明", rendered["views"]["detail"])
-                self.assertIn("検出コマンドをコピー", rendered["views"]["discovery"])
+                self.assertIn(
+                    "ディスカバリーチェックのコマンドをコピー",
+                    rendered["views"]["discovery"],
+                )
                 self.assertIn("コマンド", rendered["views"]["discovery"])
             else:
                 self.assertEqual(

@@ -35,7 +35,9 @@ FEATURE_TERMS = (
     (r"Patterns tab", "[パターン] タブ"),
     (r"target tracking", "ターゲット追跡スケーリング"),
     (r"step scaling", "ステップスケーリング"),
-    (r"metric math", "Metric Math"),
+    # AWS Japanese docs call the feature "Metric Math" and its expressions メトリクス数式.
+    (r"metric math expressions?", "メトリクス数式"),
+    (r"metric math(?! expressions?)", "Metric Math"),
     (r"automation runbooks?", "Automation ランブック"),
     (r"\b(?:canary|canaries)\b", "Canary"),
     (r"metric streams", "Metric Streams"),
@@ -153,15 +155,15 @@ class ReportLanguageReviewTests(unittest.TestCase):
             source: TRANSLATIONS[source]
             for source in descriptions
             if not TRANSLATIONS[source].endswith(
-                ("している", "ていない", "がある", "できる")
+                ("している", "ていない", "ある", "できる")
             )
             or any(word in TRANSLATIONS[source] for word in ("です", "ます", "。"))
         }
         self.assertEqual(invalid, {})
         references = {
             "Basic log groups exist, some services logging": "基本的なロググループがあり、一部のサービスでログを記録している",
-            "Logging on at least half of compute types in use, with structured JSON or two or more compute types logging": "使用中のコンピュート種別の半数以上でログを記録しており、構造化 JSON を使用しているか、2 種類以上のコンピュート種別でログを記録している",
-            "Logging on at least 75% of compute types in use, structured JSON, and cross-account or cross-Region centralization": "使用中のコンピュート種別の 75% 以上でログを記録し、構造化 JSON を使用し、アカウント間またはリージョン間でログを一元化している",
+            "Logging on at least half of compute types in use, with structured JSON or two or more compute types logging": "使用中のコンピュート種別の半数以上でログを記録し、さらに構造化 JSON を使用しているか、ログを記録しているコンピュート種別が 2 種類以上ある",
+            "Logging on at least 75% of compute types in use, structured JSON, and cross-account or cross-Region centralization": "使用中のコンピュート種別の 75% 以上でログを記録し、さらに構造化 JSON を使用し、アカウント間またはリージョン間でログを一元化している",
         }
         for source, reference in references.items():
             with self.subTest(source=source):
